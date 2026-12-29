@@ -1,11 +1,11 @@
-// Home page photo slider. Moves by itself unless paused, or unless the
-// visitor's device asks for reduced motion.
+// Home page photo slider. Moves by itself until paused. On devices that ask
+// for reduced motion, site.css swaps the photos without the fade.
 (() => {
   const box = document.querySelector(".slider");
   const slides = [...box.querySelectorAll("img")];
   const toggle = box.querySelector(".toggle");
   let now = 0, timer;
-  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let playing = true;
   const go = (n) => {
     now = (n + slides.length) % slides.length;
     slides.forEach((s, i) => {

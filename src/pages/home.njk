@@ -47,4 +47,4 @@ path: /
   <div class="people">{% for p in team %}{% if p.photo %}<a href="{{ '/about/' | inLang(lang) }}#{{ p.slug }}"><img src="/assets/img/team/{{ p.photo }}" alt="" width="600" height="600" loading="lazy"><strong>{{ p.name }}</strong><span>{{ p.role[lang] }}</span></a>{% endif %}{% endfor %}</div>
 </section>
 {% include "support.njk" %}
-<script src="/assets/slider.js" defer></script>
+<script src="/assets/slider.js?v=2" defer></script>
