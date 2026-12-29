@@ -1,0 +1,38 @@
+---
+pagination: { data: concertPages, size: 1, alias: pg }
+permalink: "{{ ('/concerts/' + pg.c.slug + '/') | inLang(pg.lang) }}"
+layout: base.njk
+section: concerts
+eleventyComputed:
+  lang: "{{ pg.lang }}"
+  path: "/concerts/{{ pg.c.slug }}/"
+  heading: "{{ pg.c.label[pg.lang] }}: {{ pg.c.title | localName(pg.lang) | safe }}"
+  description: "{{ pg.c.title | localName(pg.lang) | safe }}, {{ pg.c.date | formatDate(pg.lang) }}. {{ t[pg.lang].concertsIntro }}"
+  shareImage: "concerts/{{ pg.c.slug }}.webp"
+---
+{%- from "person.njk" import person -%}
+{%- set c = pg.c -%}{%- set lang = pg.lang -%}{%- set s = t[lang] -%}
+<div class="wrap page-head"><p class="label">{{ c.label[lang] }}, <time datetime="{{ c.date }}">{{ c.date | formatDate(lang) }}</time></p><h1>{{ c.title | localName(lang) }}</h1></div>
+<div class="wrap">
+  <div class="player"><iframe src="https://player.vimeo.com/video/{{ c.vimeo }}{{ '&' if '?' in c.vimeo else '?' }}dnt=1&amp;progress_bar=1&amp;fullscreen=1" title="{{ c.label[lang] }}: {{ c.title | localName(lang) }}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+    <div class="controls" hidden>
+      {% for n in [-60, -10, 10, 60] %}<button type="button" data-jump="{{ n }}" aria-label="{{ s.back if n < 0 else s.forward }} {{ n | abs }} {{ s.seconds }}">{{ "−" if n < 0 else "+" }}{{ "1 min" if (n | abs) == 60 else "10 s" }}</button>{% endfor %}
+    </div>
+  </div>
+  <script src="https://player.vimeo.com/api/player.js" defer></script>
+  <script src="/assets/player.js" defer></script>
+  <div class="lineup">
+    <p><span class="label">{{ s.with }}</span> {% for a in c.artists %}<a href="#{{ a }}">{{ (artists | bySlug(a)).name | localName(lang) }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+    {% if c.guests.length %}<p><span class="label">{{ s.guests }}</span> {% for a in c.guests %}<a href="{{ '/artists/' | inLang(lang) }}#{{ a }}">{{ (artists | bySlug(a)).name | localName(lang) }}</a>{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
+    {% if c.surprise %}<p>{{ s.surprise }}</p>{% endif %}
+    {% if c.vimeoGerman %}<p><a href="https://vimeo.com/{{ c.vimeoGerman }}">{{ s.german }}</a></p>{% endif %}
+  </div>
+  {% if c.trailer %}<details class="trailer"><summary>{{ s.trailer }}</summary><video controls preload="none" playsinline poster="/assets/img/concerts/{{ c.slug }}.webp" src="/assets/video/{{ c.trailer }}"></video></details>{% endif %}
+</div>
+<section class="wrap people-list"><h2>{{ s.theArtists }}</h2><p class="note">{{ s.bioNote }}</p>
+{% for a in c.artists %}{{ person(artists | bySlug(a), "artists", lang) }}{% endfor %}</section>
+<nav class="wrap pager" aria-label="{{ s.concertsTitle }}">
+  {% if pg.prev %}<a href="{{ ('/concerts/' + pg.prev.slug + '/') | inLang(lang) }}"><span class="label">{{ s.prev }}</span>{{ pg.prev.title | localName(lang) }}</a>{% endif %}
+  {% if pg.next %}<a class="next" href="{{ ('/concerts/' + pg.next.slug + '/') | inLang(lang) }}"><span class="label">{{ s.next }}</span>{{ pg.next.title | localName(lang) }}</a>{% endif %}
+</nav>
+{% include "support.njk" %}

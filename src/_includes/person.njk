@@ -1,0 +1,8 @@
+{% macro person(a, folder, lang) %}
+<article class="person" id="{{ a.slug }}">
+  {% if a.photo %}<img src="/assets/img/{{ folder }}/{{ a.photo }}" alt="{{ a.name | localName(lang) }}" loading="lazy">{% endif %}
+  <div class="prose"><h3>{{ a.name | localName(lang) }}</h3><p class="role">{{ a.role[lang] }}</p>
+  {{ a.bio[lang] | safe }}
+  {% if a.videos %}<ul class="plain videos">{% for v in a.videos %}<li><a href="{{ v.url }}">{{ v.title }}</a></li>{% endfor %}</ul>{% endif %}</div>
+</article>
+{% endmacro %}

@@ -1,0 +1,50 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+permalink: "{{ '/' | inLang(lang) }}index.html"
+layout: base.njk
+path: /
+---
+{%- from "card.njk" import card -%}
+{%- set s = t[lang] -%}
+<section class="cover">
+  <div class="slider" role="group" aria-label="{{ s.photosLabel }}">
+    {% for p in slides %}<img src="/assets/img/covers/{{ p.photo }}.webp" alt="{{ p.alt[lang] }}" style="--focus:{{ p.focus }}"{% if loop.first %} class="on" fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    {% endfor %}<div class="slider-buttons" hidden><button type="button" class="back" aria-label="{{ s.prevPhoto }}">‹</button><button type="button" class="toggle" data-play="{{ s.playSlides }}" data-pause="{{ s.pauseSlides }}"></button><button type="button" class="forward" aria-label="{{ s.nextPhoto }}">›</button></div>
+  </div>
+  <div class="wrap">
+    <h1>Tango en la Terraza</h1>
+    <p class="tagline">{{ s.tagline }}</p>
+    <p class="actions"><a class="button" href="{{ '/concerts/' | inLang(lang) }}">{{ s.watchAll }}</a> <span>{{ s.freeNote }}</span></p>
+  </div>
+</section>
+<section class="song"><div class="wrap song-bar">
+  <p><span class="label">{{ s.themeSong }}</span> <strong lang="es">El tango nos hace señas</strong>, Juan Villarreal</p>
+  <audio controls preload="none" src="/assets/audio/el-tango-nos-hace-senas.mp3" aria-label="El tango nos hace señas"></audio>
+  <a href="{{ site.musicVideo }}">{{ s.musicVideo }}</a>
+</div></section>
+<section class="wrap split">
+  <h2>{{ s.introTitle }}</h2>
+  <div class="prose">{% for p in s.intro %}<p>{{ p }}</p>{% endfor %}</div>
+</section>
+<section class="wrap">
+  <div class="cards">{% for c in concerts %}{% if loop.index <= 6 %}{{ card(c, lang, s) }}{% endif %}{% endfor %}</div>
+  <p class="more"><a class="button ghost" href="{{ '/concerts/' | inLang(lang) }}">{{ s.seeAll }}</a></p>
+</section>
+<section class="gallery-band">
+  <div class="gallery">{% for n in ["01","02","03","04","05","06","07","08","09","10","11","12"] %}<img src="/assets/img/gallery/{{ n }}.webp" alt="" width="800" height="533" loading="lazy">{% endfor %}</div>
+  <p class="more"><a class="button" href="{{ '/artists/' | inLang(lang) }}">{{ s.meetArtists }}</a></p>
+</section>
+<section class="wrap feature">
+  <img src="/assets/img/events/hero.webp" alt="" width="2000" height="1333" loading="lazy">
+  <div><h2>{{ s.eventsTeaserTitle }}</h2><p>{{ s.eventsTeaser }}</p><p><a class="button ghost" href="{{ '/events/' | inLang(lang) }}">{{ s.eventsTeaserLink }}</a></p></div>
+</section>
+<section class="brick"><div class="wrap">
+  <h2>{{ s.voices }}</h2>
+  <div class="quotes">{% for q in testimonials %}<figure><blockquote>{{ q[lang] }}</blockquote><figcaption>{{ q.who[lang] }}<br><span>{{ q.about[lang] }}</span></figcaption></figure>{% endfor %}</div>
+</div></section>
+<section class="wrap">
+  <h2>{{ s.aboutTitle }}</h2>
+  <div class="people">{% for p in team %}{% if p.photo %}<a href="{{ '/about/' | inLang(lang) }}#{{ p.slug }}"><img src="/assets/img/team/{{ p.photo }}" alt="" width="600" height="600" loading="lazy"><strong>{{ p.name }}</strong><span>{{ p.role[lang] }}</span></a>{% endif %}{% endfor %}</div>
+</section>
+{% include "support.njk" %}
+<script src="/assets/slider.js" defer></script>

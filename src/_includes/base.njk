@@ -1,0 +1,70 @@
+{%- set s = t[lang] -%}
+{%- set other = "en" if lang == "es" else "es" -%}
+{%- set pageTitle = (heading + " | " + site.name) if heading else (site.name + ": " + s.tagline) -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ description or s.homeDescription }}">
+{%- if path %}
+<link rel="canonical" href="{{ site.url }}{{ path | inLang(lang) }}">
+<link rel="alternate" hreflang="en" href="{{ site.url }}{{ path | inLang('en') }}">
+<link rel="alternate" hreflang="es" href="{{ site.url }}{{ path | inLang('es') }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ path | inLang('en') }}">
+<meta property="og:url" content="{{ site.url }}{{ path | inLang(lang) }}">
+{%- endif %}
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ description or s.homeDescription }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ site.url }}/assets/img/{{ shareImage or 'site/share.jpg' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf6ef">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">{{ s.skip }}</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | inLang(lang) }}">Tango en la Terraza</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav">{{ s.menu }}</button>
+    <nav id="nav" aria-label="{{ s.menu }}">
+      {%- for key, href in { concerts: "/concerts/", artists: "/artists/", events: "/events/", about: "/about/" } %}
+      <a href="{{ href | inLang(lang) }}"{% if section == key %} aria-current="page"{% endif %}>{{ s.nav[key] }}</a>
+      {%- endfor %}
+      <a href="#contact">{{ s.nav.contact }}</a>
+      <a class="lang" href="{{ (path or '/') | inLang(other) }}" lang="{{ other }}" hreflang="{{ other }}">{{ "Español" if other == "es" else "English" }}</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="site-footer" id="contact">
+  <svg class="lights" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q150 70 300 8Q450 70 600 8Q750 70 900 8Q1050 70 1200 8" /></svg>
+  <div class="wrap footer-grid">
+    <div>
+      <h2>{{ s.contactTitle }}</h2>
+      <p>{{ s.contactText }}</p>
+      <p><a class="mail" href="mailto:{{ site.email }}?subject=Tango%20en%20la%20Terraza">{{ site.email }}</a></p>
+    </div>
+    <ul class="plain">
+      <li><a href="{{ site.instagram }}">Instagram</a></li>
+      <li><a href="{{ site.youtube }}">YouTube</a></li>
+      <li><a href="{{ site.facebook }}">Facebook</a></li>
+      <li><a href="{{ '/press/' | inLang(lang) }}">{{ s.nav.press }}</a></li>
+      <li><a href="{{ site.support }}">{{ s.support }}</a></li>
+    </ul>
+    <a class="pats" href="{{ site.school }}"><img src="/assets/img/site/pats-logo.webp" alt="Philadelphia Argentine Tango School" width="240" height="294" loading="lazy"></a>
+  </div>
+  <p class="wrap fine">© 2021–{{ year }} Meredith Klein &amp; Tango en la Terraza. {{ s.photos }}</p>
+</footer>
+<script>
+const b=document.querySelector(".menu-button");
+b.addEventListener("click",()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true"));
+</script>
+</body>
+</html>

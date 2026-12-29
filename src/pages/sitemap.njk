@@ -1,0 +1,9 @@
+---
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for l in langs %}{% for p in ["/", "/concerts/", "/artists/", "/events/", "/about/", "/press/"] %}
+<url><loc>{{ site.url }}{{ p | inLang(l) }}</loc></url>{% endfor %}{% for c in concerts %}
+<url><loc>{{ site.url }}{{ ("/concerts/" + c.slug + "/") | inLang(l) }}</loc></url>{% endfor %}{% endfor %}
+</urlset>

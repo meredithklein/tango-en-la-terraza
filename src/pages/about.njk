@@ -1,0 +1,16 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+permalink: "{{ '/about/' | inLang(lang) }}"
+layout: base.njk
+path: /about/
+section: about
+eleventyComputed:
+  heading: "{{ t[lang].aboutTitle }}"
+  description: "{{ t[lang].aboutIntro }}"
+---
+{%- from "person.njk" import person -%}
+{%- set s = t[lang] -%}
+<div class="wrap page-head"><h1>{{ s.aboutTitle }}</h1><p class="lead">{{ s.aboutIntro }}</p><p class="note">{{ s.bioNote }}</p></div>
+<div class="wrap people-list">{% for p in team %}{% if p.photo %}{{ person(p, "team", lang) }}{% endif %}{% endfor %}
+<h2>{{ s.techTeam }}</h2>
+<div class="two">{% for p in team %}{% if not p.photo %}<div class="prose"><h3>{{ p.name }}</h3>{{ p.bio[lang] | safe }}</div>{% endif %}{% endfor %}</div></div>

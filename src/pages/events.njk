@@ -1,0 +1,30 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+permalink: "{{ '/events/' | inLang(lang) }}"
+layout: base.njk
+path: /events/
+section: events
+shareImage: events/hero.webp
+eleventyComputed:
+  heading: "{{ events[lang].title }}"
+  description: "{{ events[lang].lead }}"
+---
+{%- set s = t[lang] -%}{%- set e = events[lang] -%}
+<section class="cover"><img style="--focus:60% 55%" src="/assets/img/events/hero.webp" alt="" width="2000" height="1333" fetchpriority="high"><div class="wrap"><h1>{{ e.title }}</h1></div></section>
+<div class="wrap split"><p class="lead">{{ e.lead }}</p><div class="prose"><p>{{ e.intro }}</p></div></div>
+<div class="wrap">
+  <section class="feature"><img src="/assets/img/events/picada.webp" alt="" loading="lazy"><div><h2>{{ e.appetizers[0] }}</h2><p>{{ e.appetizers[1] }}</p></div></section>
+  <section class="feature flip"><img src="/assets/img/events/show.webp" alt="" loading="lazy"><div><h2>{{ e.show[0] }}</h2><p>{{ e.show[1] }}</p>
+    <p><span class="label">{{ e.musicians }}</span> <a href="{{ '/concerts/program-10/' | inLang(lang) }}">Juan Villarreal &amp; Patricio Crom</a>, {{ e.others }}</p>
+    <p><span class="label">{{ e.dancers }}</span> <a href="https://youtu.be/qwpHh12wvU8">Agustina Berenstein &amp; Pancho Martínez Pey</a>, <a href="https://youtu.be/G3wmxQkCFZw">Cecilia García &amp; Serkan Gokcesu</a>, {{ e.others }}</p></div></section>
+  <section class="feature"><img src="/assets/img/events/dinner.webp" alt="" loading="lazy"><div><h2>{{ e.dinner[0] }}</h2><p>{{ e.dinner[1] }}</p></div></section>
+</div>
+<section class="brick"><div class="wrap two">{% for q in e.quotes %}<figure><blockquote>{{ q[0] }}</blockquote><figcaption>{{ q[1] }}</figcaption></figure>{% endfor %}</div></section>
+<section class="wrap details">
+  <div class="prose"><h2>{{ e.includedTitle }}</h2><ul>{% for i in e.included %}<li>{{ i }}</li>{% endfor %}</ul></div>
+  <div><h2>{{ e.scheduleTitle }}</h2><dl>{% for r in e.schedule %}<div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>{% endfor %}</dl></div>
+  <div><h2>{{ e.priceTitle }}</h2><p class="price"><a href="mailto:{{ site.email }}?subject=Tango%20en%20la%20Terraza">{{ e.price }}</a></p><p>{{ e.priceNote }}</p></div>
+  <div><h2>{{ e.venueTitle }}</h2><p>{{ e.venue }}</p>
+  <p class="actions"><a class="button" href="mailto:{{ site.email }}?subject=Tango%20en%20la%20Terraza">{{ e.ask }}</a></p></div>
+</section>
+<section class="wrap"><h2>{{ e.peek }}</h2><video class="wide" controls preload="none" playsinline poster="/assets/img/events/guests.webp" src="/assets/video/in-person-event.mp4"></video><p class="history">{{ e.history }}</p></section>

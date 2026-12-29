@@ -1,0 +1,21 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+permalink: "{{ '/artists/' | inLang(lang) }}"
+layout: base.njk
+path: /artists/
+section: artists
+eleventyComputed:
+  heading: "{{ t[lang].artistsTitle }}"
+  description: "{{ t[lang].artistsIntro }}"
+---
+{%- set s = t[lang] -%}
+<div class="wrap page-head"><h1>{{ s.artistsTitle }}</h1><p class="lead">{{ s.artistsIntro }}</p></div>
+<div class="wrap artist-grid">
+{% for a in artists %}{% set first = "" %}{% for c in concerts %}{% if a.slug in c.artists and not first %}{% set first = c.slug %}{% endif %}{% endfor %}
+<article id="{{ a.slug }}">
+  <a href="{{ ('/concerts/' + first + '/') | inLang(lang) }}#{{ a.slug }}">{% if a.photo %}<img src="/assets/img/artists/{{ a.photo }}" alt="" loading="lazy">{% else %}<img src="/assets/img/concerts/{{ first }}.webp" alt="" loading="lazy">{% endif %}<h2>{{ a.name | localName(lang) }}</h2></a>
+  <p class="role">{{ a.role[lang] }}</p>
+  <p class="seen">{% for c in concerts %}{% if a.slug in c.artists or a.slug in c.guests %}<a href="{{ ('/concerts/' + c.slug + '/') | inLang(lang) }}">{{ c.label[lang] }}</a> {% endif %}{% endfor %}</p>
+</article>{% endfor %}
+</div>
+{% include "support.njk" %}

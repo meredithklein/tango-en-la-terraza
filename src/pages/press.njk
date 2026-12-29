@@ -1,0 +1,17 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+permalink: "{{ '/press/' | inLang(lang) }}"
+layout: base.njk
+path: /press/
+eleventyComputed:
+  heading: "{{ t[lang].pressTitle }}"
+  description: "{{ t[lang].pressIntro }}"
+---
+{%- set s = t[lang] -%}
+<div class="wrap page-head"><h1>{{ s.pressTitle }}</h1><p class="lead">{{ s.pressIntro }}</p></div>
+<div class="wrap press">{% for p in press %}<article>
+  <div><h2>{{ p.outlet }}</h2><p class="role">{{ p.date | formatDate(lang) }}</p>{% if p.title %}<p>{{ p.title }}</p>{% endif %}{% if p.note %}<p>{{ p.note[lang] }}</p>{% endif %}
+  {% if p.url or p.listen %}<p class="seen">{% if p.listen %}<a href="{{ p.listen }}">{{ s.listen }}</a> {% endif %}{% if p.url %}<a href="{{ p.url }}">{{ s.read }}</a>{% endif %}</p>{% endif %}</div>
+  {% if p.images %}<div class="clips">{% for i in p.images %}<a href="/assets/img/press/{{ i }}.webp"><img src="/assets/img/press/{{ i }}.webp" alt="{{ p.outlet }}" loading="lazy"></a>{% endfor %}</div>{% endif %}
+</article>{% endfor %}</div>
+<section class="wrap"><h2>{{ s.releases }}</h2><ul class="plain releases">{% for r in releases %}<li>{{ r.date | formatDate(lang) }} <a href="{{ r.en }}">{{ s.releaseEn }}</a> <a href="{{ r.es }}">{{ s.releaseEs }}</a></li>{% endfor %}</ul></section>

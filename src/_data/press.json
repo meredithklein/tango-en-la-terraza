@@ -1,0 +1,14 @@
+[
+  { "outlet": "El Liberal", "date": "2021-06-24", "title": "Yael Szmulewicz, cineasta y productora de “Tango en la Terraza”, un ciclo online que, desde Boedo, hace bailar tango al mundo" },
+  { "outlet": "El Diario Popular", "date": "2021-06", "images": ["diario-popular"] },
+  { "outlet": "Perfil.com", "date": "2021-06", "images": ["perfil-1", "perfil-2"] },
+  { "outlet": "Página 12", "date": "2021-06", "url": "https://www.pagina12.com.ar/349217-agenda" },
+  { "outlet": "Daletango.com", "date": "2021-06", "title": "Tango en la Terraza", "url": "https://daletango.com/tango-en-la-terraza/" },
+  { "outlet": "Revista Exitoina", "date": "2021-05", "images": ["exitoina"] },
+  { "outlet": "TN Todo Noticias", "date": "2021-05", "images": ["tn"] },
+  { "outlet": "Revista Semanario", "date": "2021-05", "images": ["semanario"] },
+  { "outlet": "Tango Stories", "date": "2021-04-22", "images": ["tango-stories"], "note": { "en": "An interview with vocalist Karina Beorlegui: listen in Spanish or read it in English.", "es": "Entrevista con la cantante Karina Beorlegui: para escuchar en español o leer en inglés." }, "listen": "https://www.philadelphiatangoschool.com/tango-stories", "url": "https://meredithklein-tangostories.medium.com/from-the-port-to-the-terraza-an-interview-with-vocalist-karina-beorlegui-69a5a97d3e7c" },
+  { "outlet": "Grupo La Provincia", "date": "2021-04-21", "title": "Karina Beorlegui y Federico Mizrahi protagonizan este viernes “Tango en la Terraza”" },
+  { "outlet": "Rituales Urbanos, Radio CAFF", "date": "2021-04-20", "images": ["radio-caff"], "note": { "en": "An interview with Karina Beorlegui, in Spanish.", "es": "Entrevista con Karina Beorlegui." }, "listen": "https://www.facebook.com/martin.maciel.18/videos/10225387745265738" },
+  { "outlet": "The Guardian (UK)", "date": "2021-03-11", "images": ["guardian"], "title": "Tour of Tangopolis: a dance through the rhythms of Buenos Aires", "url": "https://www.theguardian.com/travel/2021/mar/11/tour-of-tangopolis-a-dance-through-the-rhythms-of-buenos-aires" }
+]

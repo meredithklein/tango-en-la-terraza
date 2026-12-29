@@ -1,0 +1,15 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+permalink: "{{ '/concerts/' | inLang(lang) }}"
+layout: base.njk
+path: /concerts/
+section: concerts
+eleventyComputed:
+  heading: "{{ t[lang].concertsTitle }}"
+  description: "{{ t[lang].concertsIntro }}"
+---
+{%- from "card.njk" import card -%}
+{%- set s = t[lang] -%}
+<div class="wrap page-head"><h1>{{ s.concertsTitle }}</h1><p class="lead">{{ s.concertsIntro }}</p></div>
+<div class="wrap cards">{% for c in concerts %}{{ card(c, lang, s) }}{% endfor %}</div>
+{% include "support.njk" %}

@@ -1,0 +1,6 @@
+{% macro card(c, lang, s) %}
+<a class="card" href="{{ ('/concerts/' + c.slug + '/') | inLang(lang) }}">
+  <img src="/assets/img/concerts/{{ c.slug }}.webp" alt="" width="1280" height="670" loading="lazy">
+  <span class="card-text"><span class="label">{{ c.label[lang] }}</span><span class="card-title">{{ c.title | localName(lang) }}</span><time datetime="{{ c.date }}">{{ c.date | formatDate(lang) }}</time></span>
+</a>
+{% endmacro %}

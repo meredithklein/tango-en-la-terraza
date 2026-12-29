@@ -1,0 +1,250 @@
+[
+  {
+    "slug": "program-1",
+    "label": {
+      "en": "Program 1",
+      "es": "Programa 1"
+    },
+    "title": "Noelia Moncada & Pablo Fraguela",
+    "date": "2021-03-26",
+    "vimeo": "529615493",
+    "trailer": "trailer-01.mp4",
+    "artists": [
+      "noelia-moncada",
+      "pablo-fraguela",
+      "ines-muzzopappa",
+      "corina-herrera"
+    ],
+    "guests": [
+      "olivia-houssay",
+      "jeronimo-guiraud"
+    ],
+    "vimeoGerman": "561605730"
+  },
+  {
+    "slug": "program-2",
+    "label": {
+      "en": "Program 2",
+      "es": "Programa 2"
+    },
+    "title": "Karina Beorlegui & Federico Mizrahi",
+    "date": "2021-04-23",
+    "vimeo": "540901709",
+    "trailer": "trailer-02.mp4",
+    "artists": [
+      "karina-beorlegui",
+      "federico-mizrahi",
+      "cecilia-garcia-serkan-gokcesu"
+    ],
+    "guests": [
+      "analia-goldberg",
+      "chino-laborde"
+    ]
+  },
+  {
+    "slug": "program-3",
+    "label": {
+      "en": "Program 3",
+      "es": "Programa 3"
+    },
+    "title": "Cucuza & Mateo Castiello",
+    "date": "2021-05-21",
+    "vimeo": "553577359",
+    "trailer": "trailer-03.mp4",
+    "artists": [
+      "hernan-cucuza-castiello",
+      "mateo-castiello",
+      "los-totis"
+    ],
+    "guests": [
+      "mariana-mazu",
+      "jose-teixido"
+    ]
+  },
+  {
+    "slug": "program-4",
+    "label": {
+      "en": "Program 4",
+      "es": "Programa 4"
+    },
+    "title": "Eleonora Barletta & Ariel Argañaraz",
+    "date": "2021-06-25",
+    "vimeo": "567721119",
+    "trailer": "trailer-04.mp4",
+    "artists": [
+      "eleonora-barletta",
+      "ariel-arganaraz",
+      "gustavo-rember-marina-kenny"
+    ],
+    "guests": [
+      "horacio-romo",
+      "pablo-agri"
+    ]
+  },
+  {
+    "slug": "program-5",
+    "label": {
+      "en": "Program 5",
+      "es": "Programa 5"
+    },
+    "title": "Olivia Houssay & Jerónimo Guiraud",
+    "date": "2021-07-23",
+    "vimeo": "578663605",
+    "trailer": "trailer-05.mp4",
+    "artists": [
+      "olivia-houssay",
+      "jeronimo-guiraud",
+      "ines-muzzopappa",
+      "corina-herrera"
+    ],
+    "guests": [
+      "noelia-moncada",
+      "pablo-fraguela"
+    ]
+  },
+  {
+    "slug": "program-6",
+    "label": {
+      "en": "Program 6",
+      "es": "Programa 6"
+    },
+    "title": "Analía Goldberg & Chino Laborde",
+    "date": "2021-08-27",
+    "vimeo": "593521350?h=538fabb29f",
+    "trailer": "trailer-06.mp4",
+    "artists": [
+      "analia-goldberg",
+      "chino-laborde",
+      "cecilia-garcia-serkan-gokcesu"
+    ],
+    "guests": [
+      "karina-beorlegui",
+      "federico-mizrahi"
+    ]
+  },
+  {
+    "slug": "program-7",
+    "label": {
+      "en": "Program 7",
+      "es": "Programa 7"
+    },
+    "title": "Mariana “la Turca” Mazú & José Teixidó",
+    "date": "2021-09-24",
+    "vimeo": "614072319?h=08160192d3",
+    "trailer": "trailer-07.mp4",
+    "artists": [
+      "mariana-mazu",
+      "jose-teixido",
+      "los-totis"
+    ],
+    "guests": [
+      "hernan-cucuza-castiello",
+      "mateo-castiello"
+    ]
+  },
+  {
+    "slug": "program-8",
+    "label": {
+      "en": "Program 8",
+      "es": "Programa 8"
+    },
+    "title": "Horacio Romo & Pablo Agri",
+    "date": "2021-10-22",
+    "vimeo": "638066763?h=606fc1502a",
+    "trailer": "trailer-08.mp4",
+    "artists": [
+      "horacio-romo",
+      "pablo-agri",
+      "gustavo-rember-marina-kenny"
+    ],
+    "guests": [
+      "eleonora-barletta"
+    ]
+  },
+  {
+    "slug": "program-9",
+    "label": {
+      "en": "Program 9",
+      "es": "Programa 9"
+    },
+    "title": "Guido Iacopetti & Rodrigo Perelsztein",
+    "date": "2021-11-26",
+    "vimeo": "650128803?h=a6d244ba50",
+    "trailer": "trailer-09.mp4",
+    "artists": [
+      "guido-iacopetti",
+      "rodrigo-perelsztein",
+      "bruno-tombari-rocio-lequio"
+    ],
+    "guests": []
+  },
+  {
+    "slug": "program-10",
+    "label": {
+      "en": "Program 10",
+      "es": "Programa 10"
+    },
+    "title": "Juan Villarreal & Patricio Crom",
+    "date": "2021-12-23",
+    "vimeo": "659784905?h=8ae44d5d9e",
+    "trailer": "trailer-10.mp4",
+    "artists": [
+      "juan-villarreal",
+      "patricio-crom"
+    ],
+    "guests": [],
+    "surprise": true
+  },
+  {
+    "slug": "program-11",
+    "label": {
+      "en": "Program 11",
+      "es": "Programa 11"
+    },
+    "title": "Hugo Satorre & Emiliano Faryna",
+    "date": "2022-01-21",
+    "vimeo": "668843203?h=4d20f09fbf",
+    "trailer": "trailer-11.mp4",
+    "artists": [
+      "hugo-satorre",
+      "emiliano-faryna",
+      "moira-castellano-german-salvatierra"
+    ],
+    "guests": [
+      "juan-villarreal",
+      "patricio-crom"
+    ]
+  },
+  {
+    "slug": "program-12",
+    "label": {
+      "en": "Program 12",
+      "es": "Programa 12"
+    },
+    "title": "Floro Aramburu & Matías Reynoso",
+    "date": "2022-02-25",
+    "vimeo": "682058480?h=e7d92e209d",
+    "trailer": "trailer-12.mp4",
+    "artists": [
+      "floro-aramburu",
+      "matias-reynoso",
+      "bruno-tombari-rocio-lequio"
+    ],
+    "guests": []
+  },
+  {
+    "slug": "tango-day-2022",
+    "label": {
+      "en": "International Tango Day 2022",
+      "es": "Día Internacional del Tango 2022"
+    },
+    "title": "Alfredo “Tape” Rubín & Rosa Principe",
+    "date": "2022-12-11",
+    "vimeo": "781361733?h=6f5f79c864",
+    "artists": [
+      "alfredo-tape-rubin",
+      "rosa-principe"
+    ],
+    "guests": []
+  }
+]

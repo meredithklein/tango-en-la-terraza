@@ -1,0 +1,14 @@
+{
+  "name": "tango-en-la-terraza",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.2.2"
+  }
+}

@@ -1,0 +1,9 @@
+---
+pagination: { data: redirects, size: 1, alias: r }
+permalink: "/{{ r.from }}/index.html"
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tango en la Terraza</title>
+<link rel="canonical" href="{{ site.url }}{{ r.to }}">
+<meta http-equiv="refresh" content="0; url={{ r.to }}"></head>
+<body><a href="{{ r.to }}">Tango en la Terraza</a></body></html>
