@@ -16,7 +16,7 @@
   };
   const run = () => {
     clearInterval(timer);
-    if (playing) timer = setInterval(() => go(now + 1), 6000);
+    if (playing) timer = setInterval(() => go(now + 1), 4000);
     toggle.textContent = playing ? "❚❚" : "▶";
     toggle.setAttribute("aria-label", playing ? toggle.dataset.pause : toggle.dataset.play);
   };
