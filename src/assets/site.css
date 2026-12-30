@@ -205,12 +205,11 @@ main>.cover{margin:0}
 
 /* Slider */
 .slider{position:relative;height:min(66vh,42rem);background:#1f1a1b;overflow:hidden}
-.slider img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1.2s}
-.slider img.on{opacity:1}
+.slider img{position:absolute;inset:0;height:100%;visibility:hidden}
+.slider img.on{visibility:visible}
 .slider-buttons{position:absolute;right:1rem;bottom:1rem;display:flex;gap:.4rem}
 .slider-buttons[hidden]{display:none}
 .slider-buttons button{width:2.75rem;height:2.75rem;border:0;border-radius:3px;background:rgb(31 26 27/.78);color:#fff;font:1.5rem/1 var(--display);cursor:pointer}
 .slider-buttons .toggle{font-size:.9rem}
 .slider-buttons button:hover{background:var(--btn)}
 @media (max-width:48rem){.slider{height:52vh}}
-@media (prefers-reduced-motion:reduce){.slider img{transition:none}}
